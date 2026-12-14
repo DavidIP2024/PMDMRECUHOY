@@ -111,4 +111,31 @@ class GestorTest {
         assertEquals(0, gestor())
         assertEquals(Estados.Idle, estado_acual)
     }
+
+    //Pruebas de la botonera
+    @Test
+    fun `Pulsar el boton del nivel actual no provoca movimiento`() {
+        pulsar_boton(Botones.nivel_0)
+
+        assertEquals(0, gestor())
+        assertEquals(Estados.Idle, estado_acual)
+    }
+
+    @Test
+    fun `El boton pulsado se consume al procesarlo`() {
+        pulsar_boton(Botones.nivel_1)
+
+        gestor()
+
+        assertEquals(Botones.ninguno, boton)
+    }
+
+    @Test
+    fun `Pulsar nivel_1 desde nivel 1 no provoca movimiento`() {
+        nivel_actual = Niveles.NIVEL_1.valor
+        pulsar_boton(Botones.nivel_1)
+
+        assertEquals(1, gestor())
+        assertEquals(Estados.Idle, estado_acual)
+    }
 }
