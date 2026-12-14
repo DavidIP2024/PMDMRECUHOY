@@ -19,4 +19,46 @@ enum class Botones {
 sealed class Estados {
     abstract fun onEnter()
     abstract fun procesar(): Estados
+
+
+    // Estado IDLE
+    object Idle : Estados() {
+
+        override fun onEnter() {
+            if (nivel_actual != Niveles.NIVEL_0.valor &&
+                nivel_actual != Niveles.NIVEL_1.valor
+            ) {
+                nivel_actual = Niveles.NIVEL_0.valor
+            }
+        }
+
+        fun leerBoton(): Botones {
+            val pulsado = boton
+            boton = Botones.ninguno
+            return pulsado
+        }
+
+        fun decidirMovimiento(pulsado: Botones): Estados {
+            return when {
+                pulsado == Botones.nivel_1 &&
+                        nivel_actual == Niveles.NIVEL_0.valor -> {
+                    Estados.MovingUP
+                }
+
+                pulsado == Botones.nivel_0 &&
+                        nivel_actual == Niveles.NIVEL_1.valor -> {
+                    Estados.MovingDOWN
+                }
+
+                else -> {
+                    Estados.Idle
+                }
+            }
+        }
+
+        override fun procesar(): Estados {
+            val pulsado = leerBoton()
+            return decidirMovimiento(pulsado)
+        }
+    }
 }
