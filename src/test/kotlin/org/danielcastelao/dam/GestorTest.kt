@@ -82,4 +82,33 @@ class GestorTest {
 
         assertFalse(llegada)
     }
+
+    //Pruebas de bajada
+    @Test
+    fun `Pulsar nivel_0 desde nivel 1 inicia la bajada`() {
+        nivel_actual = Niveles.NIVEL_1.valor
+        pulsar_boton(Botones.nivel_0)
+
+        assertEquals(2, gestor())
+        assertEquals(Estados.MovingDOWN, estado_acual)
+    }
+
+    @Test
+    fun `MovingDOWN permanece en movimiento si no ha llegado`() {
+        estado_acual = Estados.MovingDOWN
+
+        assertEquals(2, gestor())
+        assertEquals(Estados.MovingDOWN, estado_acual)
+    }
+
+    @Test
+    fun `MovingDOWN llega al nivel 0 cuando se registra la llegada`() {
+        nivel_actual = Niveles.MOVIENDO.valor
+        estado_acual = Estados.MovingDOWN
+
+        registrar_llegada()
+
+        assertEquals(0, gestor())
+        assertEquals(Estados.Idle, estado_acual)
+    }
 }
