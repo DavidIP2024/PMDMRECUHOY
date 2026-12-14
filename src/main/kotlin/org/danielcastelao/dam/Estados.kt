@@ -62,7 +62,6 @@ sealed class Estados {
         }
     }
 
-
     // Estado MOVINGUP
     object MovingUP : Estados() {
 
@@ -77,6 +76,28 @@ sealed class Estados {
                 Estados.Idle
             } else {
                 Estados.MovingUP
+            }
+        }
+
+        override fun procesar(): Estados {
+            return comprobarLlegada()
+        }
+    }
+
+    //Estado MOVINGDOWN
+    object MovingDOWN : Estados() {
+
+        override fun onEnter() {
+            nivel_actual = Niveles.MOVIENDO.valor
+        }
+
+        fun comprobarLlegada(): Estados {
+            return if (llegada) {
+                llegada = false
+                nivel_actual = Niveles.NIVEL_0.valor
+                Estados.Idle
+            } else {
+                Estados.MovingDOWN
             }
         }
 
