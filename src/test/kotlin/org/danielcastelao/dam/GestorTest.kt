@@ -45,4 +45,41 @@ class GestorTest {
         assertEquals(-1, gestor())
         assertEquals(-1, nivel_actual)
     }
+
+    // Pruebas de subida
+    @Test
+    fun `Pulsar nivel_1 desde nivel 0 inicia la subida`() {
+        pulsar_boton(Botones.nivel_1)
+
+        assertEquals(2, gestor())
+        assertEquals(Estados.MovingUP, estado_acual)
+    }
+
+    @Test
+    fun `MovingUP permanece en movimiento si no ha llegado`() {
+        estado_acual = Estados.MovingUP
+
+        assertEquals(2, gestor())
+        assertEquals(Estados.MovingUP, estado_acual)
+    }
+
+    @Test
+    fun `MovingUP llega al nivel 1 cuando se registra la llegada`() {
+        estado_acual = Estados.MovingUP
+
+        registrar_llegada()
+
+        assertEquals(1, gestor())
+        assertEquals(Estados.Idle, estado_acual)
+    }
+
+    @Test
+    fun `La llegada se consume despues de subir`() {
+        estado_acual = Estados.MovingUP
+
+        registrar_llegada()
+        gestor()
+
+        assertFalse(llegada)
+    }
 }
