@@ -138,4 +138,43 @@ class GestorTest {
         assertEquals(1, gestor())
         assertEquals(Estados.Idle, estado_acual)
     }
+
+    //Pruebas de error
+    @Test
+    fun `Un fallo lleva a Error desde Idle`() {
+        activar_fallo()
+
+        assertEquals(-1, gestor())
+        assertEquals(Estados.Error, estado_acual)
+    }
+
+    @Test
+    fun `Un fallo lleva a Error desde MovingUP`() {
+        estado_acual = Estados.MovingUP
+
+        activar_fallo()
+
+        assertEquals(-1, gestor())
+        assertEquals(Estados.Error, estado_acual)
+    }
+
+    @Test
+    fun `Un fallo lleva a Error desde MovingDOWN`() {
+        estado_acual = Estados.MovingDOWN
+
+        activar_fallo()
+
+        assertEquals(-1, gestor())
+        assertEquals(Estados.Error, estado_acual)
+    }
+
+    @Test
+    fun `Error permanece en Error`() {
+        estado_acual = Estados.Error
+
+        gestor()
+
+        assertEquals(Estados.Error, estado_acual)
+        assertEquals(-1, nivel_actual)
+    }
 }
