@@ -14,3 +14,9 @@ enum class Botones {
     nivel_1,
     ninguno
 }
+
+// Posibles estados de la máquina.
+sealed class Estados {
+    abstract fun onEnter()
+    abstract fun procesar(): Estados
+}
