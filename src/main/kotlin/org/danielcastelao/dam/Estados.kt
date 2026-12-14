@@ -1,8 +1,16 @@
 package org.danielcastelao.dam
 
-sealed class Estados {
-    object Idle : Estados()
-    object MovingUP : Estados()
-    object MovingDOWN : Estados()
-    object Error : Estados()
+// Posibles niveles del mecanismo.
+enum class Niveles(val valor: Int) {
+    NIVEL_0(0),
+    NIVEL_1(1),
+    MOVIENDO(2),
+    ERROR(-1)
+}
+
+// Botones de la botonera interior.
+enum class Botones {
+    nivel_0,
+    nivel_1,
+    ninguno
 }
