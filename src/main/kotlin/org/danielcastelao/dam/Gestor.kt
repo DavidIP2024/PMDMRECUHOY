@@ -27,7 +27,7 @@ fun reiniciar_maquina() {
     llegada = false
 }
 
-//FUncion principal del gestor
+//Funcion principal del gestor
 fun gestor(): Int {
 
     estado_acual = if (fallo) {
