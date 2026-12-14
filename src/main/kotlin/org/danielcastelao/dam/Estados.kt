@@ -61,4 +61,27 @@ sealed class Estados {
             return decidirMovimiento(pulsado)
         }
     }
+
+
+    // Estado MOVINGUP
+    object MovingUP : Estados() {
+
+        override fun onEnter() {
+            nivel_actual = Niveles.MOVIENDO.valor
+        }
+
+        fun comprobarLlegada(): Estados {
+            return if (llegada) {
+                llegada = false
+                nivel_actual = Niveles.NIVEL_1.valor
+                Estados.Idle
+            } else {
+                Estados.MovingUP
+            }
+        }
+
+        override fun procesar(): Estados {
+            return comprobarLlegada()
+        }
+    }
 }
