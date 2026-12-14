@@ -26,3 +26,37 @@ fun reiniciar_maquina() {
     fallo = false
     llegada = false
 }
+
+//FUncion principal del gestor
+fun gestor(): Int {
+
+    estado_acual = if (fallo) {
+
+        Estados.Error
+
+    } else {
+
+        when (estado_acual) {
+
+            is Estados.Idle -> {
+                Estados.Idle.procesar()
+            }
+
+            is Estados.MovingUP -> {
+                Estados.MovingUP.procesar()
+            }
+
+            is Estados.MovingDOWN -> {
+                Estados.MovingDOWN.procesar()
+            }
+
+            is Estados.Error -> {
+                Estados.Error.procesar()
+            }
+        }
+    }
+
+    estado_acual.onEnter()
+
+    return nivel_actual
+}
