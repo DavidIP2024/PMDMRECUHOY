@@ -105,4 +105,20 @@ sealed class Estados {
             return comprobarLlegada()
         }
     }
+
+    //Estado ERROR
+    object Error : Estados() {
+
+        override fun onEnter() {
+            nivel_actual = Niveles.ERROR.valor
+        }
+
+        fun mantenerError(): Estados {
+            return Estados.Error
+        }
+
+        override fun procesar(): Estados {
+            return mantenerError()
+        }
+    }
 }
